@@ -1,3 +1,4 @@
+
 /* js/email.js */
 /* Signup codes. The code itself is created and stored by the database; this
    file only asks the server to issue it and hands the email over.
@@ -23,6 +24,7 @@
     const params = {};
     params[mail.VAR_EMAIL || 'email'] = email;
     params[mail.VAR_PASSCODE || 'passcode'] = passcode;
+    params[mail.VAR_SITE || 'site'] = mail.SITE_NAME || '';
     try {
       const res = await fetch(ENDPOINT, {
         method: 'POST',
@@ -79,7 +81,7 @@
           'apikey': cfg.SUPABASE_KEY,
           'Authorization': 'Bearer ' + cfg.SUPABASE_KEY
         },
-        body: JSON.stringify(Object.assign({ action: 'start' }, payload))
+        body: JSON.stringify(Object.assign({ action: 'start', site: mail.SITE_NAME || '' }, payload))
       });
     } catch (e) {
       if (otp.REQUIRE_SERVER) throw otpError('خدمة إرسال الكود مش متاحة دلوقتي. جرّب تاني بعد شوية.', 'OTP_UNAVAILABLE');
