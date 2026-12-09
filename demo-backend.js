@@ -7,6 +7,7 @@
   'use strict';
   var DB_KEY = 'kx_demo_db_v2';
   var TOKEN_KEY = 'kx_demo_token';
+  var RESET_KEY = 'kx_demo_reset_at';
 
   function uid(p) { return p + '-' + Math.random().toString(36).slice(2, 10); }
   function nowISO() { return new Date().toISOString(); }
@@ -30,10 +31,30 @@
       if (raw) { db = JSON.parse(raw); }
     } catch (e) { db = null; }
     if (!db || !db.users || !db.orders || db.version !== SEED_VERSION) { db = seed(); save(); }
+    if (db.reset_at === undefined) {
+      try { db.reset_at = localStorage.getItem(RESET_KEY) || null; } catch (e) { db.reset_at = null; }
+    }
     return db;
   }
   function save() { try { localStorage.setItem(DB_KEY, JSON.stringify(db)); } catch (e) { /* storage full */ } }
-  function reset() { db = seed(); save(); return db; }
+  /* Reset is a cutoff, not a delete: seed rows stay visible, anything a visitor
+     created before reset_at disappears from every list. Same rule the server
+     build uses (kx_settings.reset_at + is_seed), so the behaviour matches once
+     a real project is wired in. */
+  function reset() {
+    db = seed();
+    db.reset_at = nowISO();
+    save();
+    try { localStorage.setItem(RESET_KEY, db.reset_at); } catch (e) { /* private mode */ }
+    return db;
+  }
+  function visible(row) {
+    if (!row) return false;
+    if (row.is_seed) return true;
+    var cut = db ? db.reset_at : null;
+    if (!cut) return true;
+    return String(row.created_at || '') > String(cut);
+  }
 
   /* ------------------------------------------------------------ helpers -- */
   function userById(id) { return load().users.filter(function (u) { return u.id === id; })[0] || null; }
@@ -50,7 +71,7 @@
     var uidOf = tok && d.sessions ? d.sessions[tok] : null;
     if (!uidOf) fail('الجلسة انتهت، سجّل الدخول من جديد.', 'AUTH_REQUIRED');
     var u = userById(uidOf);
-    if (!u) fail('الجلسة انتهت، سجّل الدخول من جديد.', 'AUTH_REQUIRED');
+    if (!u || !visible(u)) fail('الجلسة انتهت، سجّل الدخول من جديد.', 'AUTH_REQUIRED');
     if (!u.active) fail('الحساب ده معطّل.', 'ACCOUNT_DISABLED');
     return u;
   }
@@ -119,7 +140,7 @@
 
   H.kx_login = function (p) {
     var u = load().users.filter(function (x) { return x.phone === String(p.p_phone || '').trim(); })[0];
-    if (!u || u.password !== p.p_password) fail('رقم الموبايل أو كلمة المرور غير صحيحة.', 'BAD_LOGIN');
+    if (!u || !visible(u) || u.password !== p.p_password) fail('رقم الموبايل أو كلمة المرور غير صحيحة.', 'BAD_LOGIN');
     if (!u.active) fail('الحساب ده معطّل. كلّم الإدارة.', 'ACCOUNT_DISABLED');
     return newSession(u);
   };
@@ -212,7 +233,7 @@
 
   H.kx_list_orders = function (p) {
     var u = me(p);
-    var list = load().orders.filter(function (o) { return canSee(o, u); });
+    var list = load().orders.filter(function (o) { return visible(o) && canSee(o, u); });
     if (p.p_status) list = list.filter(function (o) { return o.status === p.p_status; });
     return list.map(shape).sort(function (a, b) { return String(b.created_at).localeCompare(String(a.created_at)); });
   };
@@ -220,7 +241,7 @@
   H.kx_get_order = function (p) {
     var u = me(p);
     var o = orderById(p.p_order_id);
-    if (!o) fail('الطلب مش موجود.', 'NOT_FOUND');
+    if (!o || !visible(o)) fail('الطلب مش موجود.', 'NOT_FOUND');
     if (!canSee(o, u)) fail('الطلب ده مش بتاعك.', 'FORBIDDEN');
     return shape(o);
   };
@@ -228,7 +249,7 @@
   H.kx_cancel_order = function (p) {
     var u = me(p);
     var o = orderById(p.p_order_id);
-    if (!o) fail('الطلب مش موجود.', 'NOT_FOUND');
+    if (!o || !visible(o)) fail('الطلب مش موجود.', 'NOT_FOUND');
     if (u.role !== 'admin' && o.customer_id !== u.id) fail('الطلب ده مش بتاعك.', 'FORBIDDEN');
     if (!['new', 'assigned', 'accepted'].includes(o.status)) fail('الطلب مش ممكن يتلغي في الحالة دي.', 'BAD_STATE');
     if (!p.p_reason || String(p.p_reason).trim().length < 3) fail('اكتب سبب الإلغاء.', 'BAD_INPUT');
@@ -249,7 +270,7 @@
     var u = me(p);
     if (u.role !== 'technician') fail('الإجراء ده للفنيين بس.', 'FORBIDDEN');
     var o = orderById(p.p_order_id);
-    if (!o) fail('الطلب مش موجود.', 'NOT_FOUND');
+    if (!o || !visible(o)) fail('الطلب مش موجود.', 'NOT_FOUND');
     if (o.technician_id !== u.id) fail('الطلب ده مش مسند إليك.', 'FORBIDDEN');
     return { u: u, o: o };
   }
@@ -315,7 +336,7 @@
   function myOrder(p) {
     var u = me(p);
     var o = orderById(p.p_order_id);
-    if (!o) fail('الطلب مش موجود.', 'NOT_FOUND');
+    if (!o || !visible(o)) fail('الطلب مش موجود.', 'NOT_FOUND');
     if (u.role !== 'admin' && o.customer_id !== u.id) fail('الطلب ده مش بتاعك.', 'FORBIDDEN');
     return { u: u, o: o };
   }
@@ -384,7 +405,7 @@
   H.kx_admin_assign_options = function (p) {
     admin(p);
     var o = orderById(p.p_order_id);
-    if (!o) fail('الطلب مش موجود.', 'NOT_FOUND');
+    if (!o || !visible(o)) fail('الطلب مش موجود.', 'NOT_FOUND');
     return load().users.filter(function (u) { return u.role === 'technician'; }).map(function (t) {
       var open = load().orders.filter(function (x) {
         return x.technician_id === t.id && !['completed', 'canceled'].includes(x.status);
@@ -401,7 +422,7 @@
   H.kx_admin_assign_order = function (p) {
     var u = admin(p);
     var o = orderById(p.p_order_id);
-    if (!o) fail('الطلب مش موجود.', 'NOT_FOUND');
+    if (!o || !visible(o)) fail('الطلب مش موجود.', 'NOT_FOUND');
     if (['completed', 'canceled'].includes(o.status)) fail('الطلب مقفول.', 'BAD_STATE');
     var t = userById(p.p_technician_id);
     if (!t || t.role !== 'technician') fail('الفني مش موجود.', 'NOT_FOUND');
@@ -421,7 +442,7 @@
 
   H.kx_admin_list_users = function (p) {
     admin(p);
-    return load().users.map(function (u) {
+    return load().users.filter(visible).map(function (u) {
       var mine = load().orders.filter(function (o) { return o.technician_id === u.id || o.customer_id === u.id; });
       return Object.assign(publicUser(u), {
         open_orders: mine.filter(function (o) { return !['completed', 'canceled'].includes(o.status); }).length,
@@ -462,7 +483,7 @@
 
   H.kx_admin_payment_queue = function (p) {
     admin(p);
-    return load().payments.filter(function (y) {
+    return load().payments.filter(visible).filter(function (y) {
       if (p.p_status) return y.status === p.p_status;
       return y.status === 'awaiting_verification' || y.status === 'pending';
     }).map(payRow).sort(function (a, b) { return String(b.created_at).localeCompare(String(a.created_at)); });
@@ -487,13 +508,13 @@
   H.kx_admin_report = function (p) {
     admin(p);
     var d = load();
-    var orders = d.orders;
-    var paid = d.payments.filter(function (y) { return y.status === 'paid'; });
+    var orders = d.orders.filter(visible);
+    var paid = d.payments.filter(visible).filter(function (y) { return y.status === 'paid'; });
     var sum = function (arr) { return arr.reduce(function (s, y) { return s + Number(y.amount); }, 0); };
     var shaped = orders.map(shape);
     var by = {};
     orders.forEach(function (o) { by[o.status] = (by[o.status] || 0) + 1; });
-    var queue = d.payments.filter(function (y) { return y.status === 'awaiting_verification'; });
+    var queue = d.payments.filter(visible).filter(function (y) { return y.status === 'awaiting_verification'; });
     return {
       revenue: sum(paid.filter(function (y) { return y.kind !== 'refund'; })) - Math.abs(sum(paid.filter(function (y) { return y.kind === 'refund'; }))),
       inspection_revenue: sum(paid.filter(function (y) { return y.kind === 'inspection'; })),
