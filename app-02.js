@@ -1,3 +1,4 @@
+
 /* js/api.js */
 /* The only door to the database: PostgREST RPC calls. No table reads. */
 (function () {
@@ -15,7 +16,12 @@
     const body = params || {};
     /* No project configured = demo build: every call is answered by the local
        demo backend instead of the network. */
-    if (!cfg.SUPABASE_URL) {
+    /* Two kinds of session can be open at once: a real one from the database,
+       and a demo one whose token starts with "demo-". Demo calls never leave
+       the browser, so the sample accounts keep working even when a real
+       project is configured. */
+    const isDemoSession = body && typeof body.p_token === 'string' && body.p_token.indexOf('demo-') === 0;
+    if (!cfg.SUPABASE_URL || isDemoSession) {
       if (!window.KXDemo) throw new ApiError('النسخة دي محتاجة إعداد الاتصال بقاعدة البيانات.', 'NO_BACKEND');
       return window.KXDemo.rpc(fn, body);
     }
