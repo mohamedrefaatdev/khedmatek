@@ -2,15 +2,15 @@
    file so every seeded record sits in one place and is obviously demo-only. */
 window.KX_SEED = function (SEED_VERSION, uid, dayISO, nowISO) {
     var t = nowISO();
-    var cust = { id: 'u-cust', name: 'عميل ديمو', role: 'customer', phone: '01000000101',
+    var cust = { id: 'u-cust', name: 'عميل ديمو', role: 'customer', phone: '01000000000',
                  password: 'demo', active: true, address: 'عنوان ديمو — المنصورة', specialty: null, created_at: t };
-    var cust2 = { id: 'u-cust2', name: 'عميل ديمو ٢', role: 'customer', phone: '01000000102',
+    var cust2 = { id: 'u-cust2', name: 'عميل ديمو ٢', role: 'customer', phone: '01000000001',
                   password: 'demo', active: true, address: 'عنوان ديمو ٢ — المنصورة', specialty: null, created_at: t };
-    var tech = { id: 'u-tech', name: 'فني ديمو', role: 'technician', phone: '01000000103',
+    var tech = { id: 'u-tech', name: 'فني ديمو', role: 'technician', phone: '01000000002',
                  password: 'demo', active: true, address: null, specialty: 'تكييفات وثلاجات', created_at: t };
-    var tech2 = { id: 'u-tech2', name: 'فني ديمو ٢', role: 'technician', phone: '01000000104',
+    var tech2 = { id: 'u-tech2', name: 'فني ديمو ٢', role: 'technician', phone: '01000000003',
                   password: 'demo', active: true, address: null, specialty: 'غسالات وسخانات', created_at: t };
-    var admin = { id: 'u-admin', name: 'مدير ديمو', role: 'admin', phone: '01000000105',
+    var admin = { id: 'u-admin', name: 'مدير ديمو', role: 'admin', phone: '01000000004',
                   password: 'demo', active: true, address: null, specialty: null, created_at: t };
 
     var types = [
@@ -67,7 +67,7 @@ window.KX_SEED = function (SEED_VERSION, uid, dayISO, nowISO) {
       { id: 'p-4', order_id: 'o-3', kind: 'repair', amount: 320, method: 'instapay', status: 'paid',
         reference: 'IP-7712440', payer_note: null, rejection_reason: null, created_at: dayISO(-3) + 'T11:05:00', sent_at: dayISO(-3) + 'T11:06:00' },
       { id: 'p-5', order_id: 'o-4', kind: 'inspection', amount: 120, method: 'vodafone', status: 'awaiting_verification',
-        reference: 'VF-9910221', payer_note: 'حوّلت من رقم 01000000102 الساعة 9:30', rejection_reason: null,
+        reference: 'VF-9910221', payer_note: 'حوّلت من رقم 01000000001 الساعة 9:30', rejection_reason: null,
         created_at: dayISO(0) + 'T09:25:00', sent_at: dayISO(0) + 'T09:31:00' }
     ];
 
