@@ -41,8 +41,7 @@
   /* Demo entry points. Rendered only when no project is configured, i.e. this
      is the demo build: three ready accounts, one tap each, no sign-up. */
   function demoPanel() {
-    const cfg = window.KX_CONFIG || {};
-    if (cfg.SUPABASE_URL) return '';
+    if (!window.KXDemo) return '';
     const item = (role, name, desc) => `<button class="demo-item" data-act="demoLogin" data-role="${role}">
         <span class="avatar ${role === 'admin' ? 'avatar--admin' : role === 'technician' ? 'avatar--tech' : ''}">${esc(name.charAt(0))}</span>
         <span style="flex:1;text-align:right"><b>${esc(name)}</b><br><small>${esc(desc)}</small></span>
@@ -56,7 +55,7 @@
         ${item('technician', 'فني ديمو', 'يستلم الطلبات ويحدّث حالتها')}
         ${item('admin', 'مدير ديمو', 'يسند الطلبات ويراجع المدفوعات')}
       </div>
-      <p class="hint" style="margin-top:10px">دي حسابات تجريبية للتجربة بس. بياناتها وهمية وبتتخزن على المتصفح ده، ومش بتوصل لأي بيانات حقيقية.</p>
+      <p class="hint" style="margin-top:10px">دي حسابات تجريبية للتجربة بس. بياناتها وهمية وبتتخزن على المتصفح ده، ومش بتوصل لأي بيانات حقيقية، ولا بتقدر تفتح بيانات العملاء الحقيقية.</p>
     </div></div>`;
   }
 

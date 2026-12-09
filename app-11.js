@@ -67,10 +67,10 @@
             <td class="muted">${esc(fmtDateTime(p.created_at))}</td></tr>`).join('') || '<tr><td colspan="6" class="muted">مفيش مدفوعات.</td></tr>'}</tbody>
         </table></div>
       </div>
-      ${(window.KX_CONFIG && !window.KX_CONFIG.SUPABASE_URL && window.KXDemo) ? `<div class="card" style="margin-top:14px;border-color:#E4D3A6">
+      ${(window.KXDemo) ? `<div class="card" style="margin-top:14px;border-color:#E4D3A6">
         <div class="card-head"><h3>بيانات الديمو</h3><span class="spacer"></span><span class="chip chip--warn">ديمو</span></div>
         <div class="card-body">
-          <p class="muted" style="margin-bottom:12px">كل الطلبات والحسابات والمدفوعات هنا محفوظة على المتصفح ده بس، ومفيش أي بيانات حقيقية. الزرار ده بيخفّي كل اللي أي حد عمله ويرجّع الموقع لبيانات الديمو.</p>
+          <p class="muted" style="margin-bottom:12px">الزرار ده بيمسح بيانات التجربة اللي على المتصفح ده ويرجّع الموقع لبيانات الديمو. حسابات العملاء الحقيقية على السيرفر مش بتتأثر ومش بتتمسح.</p>
           <button class="btn btn--danger btn--block" data-act="demoReset">إعادة ضبط بيانات الديمو</button>
         </div></div>` : ''}
     </div>`;
