@@ -1,3 +1,4 @@
+
 /* js/store.js */
 /* Session + the client-side service layer. The UI never talks to the
    database directly: every call goes through here, and every rule that
@@ -69,9 +70,12 @@
       return res.user;
     },
 
-    /* demo build only: one-tap sign-in to a sample account */
+    /* One-tap sample sign-in. Always answered by the built-in demo data, never
+       by the real project: trying the site must leave nothing behind on the
+       server, and the demo accounts are sample data, not real users. */
     async demoLogin(role) {
-      const res = await rpc('kx_demo_login', { p_role: role });
+      if (!window.KXDemo) throw new ApiError('حساب الديمو مش متاح في النسخة دي.', 'NO_BACKEND');
+      const res = await window.KXDemo.rpc('kx_demo_login', { p_role: role });
       setSession(res);
       return res.user;
     },
