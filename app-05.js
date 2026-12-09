@@ -65,6 +65,13 @@
     },
 
     async login(phone, password) {
+      /* The three sample accounts printed under the login form are answered by
+         the browser demo, so typing them works on the live site without ever
+         touching the real project or creating a public write path. */
+      if (window.KXDemo && window.KXDemo.demoLogin) {
+        const demo = window.KXDemo.demoLogin(phone, password);
+        if (demo) { setSession(demo); return demo.user; }
+      }
       const res = await rpc('kx_login', { p_phone: phone, p_password: password });
       setSession(res);
       return res.user;

@@ -549,5 +549,22 @@
     return Promise.resolve().then(function () { return h(params || {}); });
   }
 
-  window.KXDemo = { rpc: rpc, reset: reset, get db() { return load(); } };
+  /* The three sample logins printed on the login page. They are answered by
+     this browser demo only: the real project never sees them. */
+  var DEMO_LOGINS = {
+    '01000000000': 'customer',
+    '01000000002': 'technician',
+    '01000000004': 'admin'
+  };
+
+  function demoLogin(phone, password) {
+    var p = String(phone || '').replace(/[^0-9]/g, '');
+    var role = DEMO_LOGINS[p];
+    if (!role) return null;
+    if (String(password || '') !== 'demo') return null;
+    return H.kx_demo_login({ p_role: role });
+  }
+
+  window.KXDemo = { rpc: rpc, reset: reset, demoLogin: demoLogin,
+                    DEMO_LOGINS: DEMO_LOGINS, get db() { return load(); } };
 })();

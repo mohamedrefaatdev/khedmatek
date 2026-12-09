@@ -42,21 +42,20 @@
      is the demo build: three ready accounts, one tap each, no sign-up. */
   function demoPanel() {
     if (!window.KXDemo) return '';
-    const item = (role, name, desc) => `<button class="demo-item" data-act="demoLogin" data-role="${role}">
-        <span class="avatar ${role === 'admin' ? 'avatar--admin' : role === 'technician' ? 'avatar--tech' : ''}">${esc(name.charAt(0))}</span>
-        <span style="flex:1;text-align:right"><b>${esc(name)}</b><br><small>${esc(desc)}</small></span>
-        <span class="chip">دخول</span>
-      </button>`;
+    const row = (role, label, phone) => `<div class="demo-item" style="cursor:default">
+        <span class="avatar ${role === 'admin' ? 'avatar--admin' : role === 'technician' ? 'avatar--tech' : ''}">${esc(label.charAt(0))}</span>
+        <span style="flex:1;text-align:right"><b>${esc(label)}</b><br>
+          <small dir="ltr" style="display:inline-block;margin-top:2px">${esc(phone)} &nbsp;·&nbsp; demo</small></span>
+      </div>`;
     return `<div class="card" style="margin-top:12px"><div class="card-body">
-      <h3 style="margin-bottom:4px">جرّب البرنامج من غير تسجيل</h3>
-      <p class="muted" style="margin-bottom:12px">دوسة واحدة وتدخل على طول كعميل، وممكن كمان تشوف البرنامج من ناحية الفني أو المدير.</p>
-      <button class="btn btn--primary btn--block" data-act="demoLogin" data-role="customer" style="margin-bottom:10px">جرّب الديمو دلوقتي</button>
+      <h3 style="margin-bottom:4px">لو عايز تجرّب، جرّب:</h3>
+      <p class="muted" style="margin-bottom:12px">اكتب رقم الموبايل والباسورد بتاع أي حساب من دول في الفورم اللي فوق، وهتدخل على حساب تجريبي جاهز.</p>
       <div class="demo-list">
-        ${item('customer', 'عميل ديمو', 'يطلب صيانة ويتابع الطلب ويدفع')}
-        ${item('technician', 'فني ديمو', 'يستلم الطلبات ويحدّث حالتها')}
-        ${item('admin', 'مدير ديمو', 'يسند الطلبات ويراجع المدفوعات')}
+        ${row('customer', 'عميل', '01000000000')}
+        ${row('technician', 'فني', '01000000002')}
+        ${row('admin', 'مدير', '01000000004')}
       </div>
-      <p class="hint" style="margin-top:10px">دي حسابات تجريبية للتجربة بس. بياناتها وهمية وبتتخزن على المتصفح ده، ومش بتوصل لأي بيانات حقيقية، ولا بتقدر تفتح بيانات العملاء الحقيقية.</p>
+      <p class="hint" style="margin-top:10px">حسابات تجريبية للتجربة بس — الباسورد بتاعهم كله <b dir="ltr">demo</b>. بياناتها وهمية وبتتخزن على المتصفح ده، ومش بتوصل لبيانات العملاء الحقيقية.</p>
     </div></div>`;
   }
 
