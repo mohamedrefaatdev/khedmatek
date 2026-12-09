@@ -1,3 +1,4 @@
+
 /* js/app.js */
 /* Router, shell, and the global action registry. */
 (function () {
@@ -153,7 +154,7 @@
   /* demo build: wipe everything a visitor generated and go back to the seed */
   A.demoReset = async () => {
     const ok = await confirmDialog('إعادة ضبط بيانات الديمو',
-      'هيتمسح كل اللي اتضاف من الزيارة دي — الطلبات والحسابات والمدفوعات — والموقع يرجع لحالة البداية. متأكد؟',
+      'أي حد سجّل أو طلب من الزيارة دي مش هيبان تاني على الموقع، حسابات وطلبات ومدفوعات، والموقع يرجع لبيانات الديمو. متأكد؟',
       'امسح وابدأ من جديد');
     if (!ok) return;
     try {
