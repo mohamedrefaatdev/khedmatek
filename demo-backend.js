@@ -357,7 +357,8 @@
     me(p);
     /* The InstaPay account shown at the demo payment step. Nothing is really
        transferred or confirmed: the demo only records the click. */
-    return { instapay_link: '', instapay_handle: 'mrefaat837@instapay', demo: true };
+    var pay = window.KX_PAY || {};
+    return { instapay_link: '', instapay_handle: pay.INSTAPAY_HANDLE || 'mrefaat837@instapay', demo: true };
   };
 
   H.kx_pay = function (p) { me(p); fail('الدفع بالكارت مش متاح في النسخة دي.', 'CARD_OFF'); };

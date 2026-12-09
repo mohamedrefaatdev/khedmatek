@@ -311,6 +311,17 @@
   /* One way to pay: an InstaPay transfer to the account shown on the screen.
      It only records what the customer says they sent; the admin confirms the
      transfer before the order counts as paid. There is no card screen. */
+  /* The InstaPay QR: the same handle in scannable form, drawn from a local SVG
+     so the payment step works with no network call. */
+  function qrBlock() {
+    const pay = window.KX_PAY || {};
+    if (!pay.QR) return '';
+    return `<div class="pay-qr">
+        <img src="${pay.QR}" alt="كود QR لحساب إنستاباي ${esc(pay.INSTAPAY_HANDLE || '')}" width="150" height="150">
+        <span class="muted small">امسح الكود من تطبيق إنستاباي</span>
+      </div>`;
+  }
+
   async function openPayment(orderId, kind, amount, code) {
     let info = { instapay_link: '', instapay_handle: '', demo: false };
     try { info = await S.paymentInfo(); } catch (e) { /* sheet still opens, wallet fields fall back */ }
@@ -347,9 +358,10 @@
         <div class="kv" style="border:0;padding:0"><span class="muted">المبلغ بالظبط</span><b>${money(amount)}</b></div>
       </div>
       ${link ? `<a class="btn btn--primary btn--block" href="${esc(link)}" target="_blank" rel="noopener">افتح لينك الدفع</a>` : ''}
-      <p style="margin:10px 0 4px;font-weight:700">حوّل على الرقم ده</p>
-      <p class="hint" style="margin:0 0 12px">افتح تطبيق إنستاباي وحوّل <b>${money(amount)}</b> بالظبط على الحساب اللي فوق${code ? '، واكتب رقم الطلب ' + esc(code) + ' في خانة الملاحظات' : ''}. بعد التحويل ارجع هنا واضغط «حوّلت المبلغ» — الإدارة بتراجع التحويل قبل ما الطلب يتقدّم.</p>
-      ${info.demo ? '<p class="hint" style="margin:0 0 12px;color:#8a5a00">ده دفع تجريبي: مفيش تحويل حقيقي بيتم ولا بيتأكد، والخطوات دي بس لشكل التجربة.</p>' : ''}
+      ${qrBlock()}
+      <p style="margin:12px 0 4px;font-weight:700">حوّل على الرقم ده</p>
+      <p class="hint" style="margin:0 0 12px">افتح تطبيق إنستاباي، امسح الكود أو حوّل على الحساب اللي فوق <b>${money(amount)}</b> بالظبط${code ? '، واكتب رقم الطلب ' + esc(code) + ' في خانة الملاحظات' : ''}، وبعدها اضغط «حوّلت المبلغ».</p>
+      ${info.demo ? '<p class="hint" style="margin:0 0 12px;font-size:11.5px;opacity:.75">موقع تجريبي — التحويل مش بيتأكد تلقائيًا.</p>' : ''}
       <div class="field"><label class="label" for="pay-note">ملاحظة (اختياري)</label>
         <input class="input" id="pay-note" maxlength="120" placeholder="مثال: آخر 4 أرقام من رقمك أو وقت التحويل"></div>`;
 

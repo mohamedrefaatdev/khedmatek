@@ -107,6 +107,9 @@ table.tbl tr:last-child td{border-bottom:none}
 .pay-methods{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:14px}
 .pay-methods--one{grid-template-columns:1fr}
 .pay-methods--one .pay-method{cursor:default}
+.pay-qr{display:flex;flex-direction:column;align-items:center;gap:6px;margin:12px 0 4px;padding:12px;background:#fff;border:1px solid var(--line);border-radius:14px}
+.pay-qr img{display:block;width:150px;height:150px;image-rendering:pixelated}
+.pay-qr .small{font-size:11.5px}
 .pay-method{display:flex;flex-direction:column;align-items:center;gap:3px;padding:11px 6px 10px;border:1px solid var(--line);background:#fff;border-radius:14px;font-family:inherit;cursor:pointer;color:var(--ink-2);transition:border-color .15s,background .15s}
 .pay-method svg{width:19px;height:19px;color:var(--muted)}
 .pay-method b{font-size:13.5px;color:var(--ink);line-height:1.2}
