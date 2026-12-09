@@ -18,9 +18,9 @@ window.KX_CONFIG = {
    the site still works: the code is shown on screen instead of emailed, so
    nothing breaks while the account is being set up. */
 window.KX_EMAIL = {
-  SERVICE_ID:  '',   // EmailJS → Email Services → your service → Service ID
-  TEMPLATE_ID: '',   // EmailJS → Email Templates → your template → Template ID
-  PUBLIC_KEY:  '',   // EmailJS → Account → General → Public Key
+  SERVICE_ID:  'service_4h1i8lc',   // EmailJS → Email Services → your service → Service ID
+  TEMPLATE_ID: 'template_ma170hf',   // EmailJS → Email Templates → your template → Template ID
+  PUBLIC_KEY:  'x1SIixrXLey6NaQaI',   // EmailJS → Account → General → Public Key
   VAR_EMAIL:    'email',     // the template's "To Email" variable
   VAR_PASSCODE: 'passcode'   // the variable that carries the 6-digit code
 };
