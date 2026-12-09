@@ -355,8 +355,9 @@
 
   H.kx_payment_info = function (p) {
     me(p);
-    /* demo wallets: labels only, no real account behind them */
-    return { instapay_link: '', instapay_handle: 'demo@instapay', vodafone_number: '0100 000 0000', demo: true };
+    /* The InstaPay account shown at the demo payment step. Nothing is really
+       transferred or confirmed: the demo only records the click. */
+    return { instapay_link: '', instapay_handle: 'mrefaat837@instapay', demo: true };
   };
 
   H.kx_pay = function (p) { me(p); fail('الدفع بالكارت مش متاح في النسخة دي.', 'CARD_OFF'); };

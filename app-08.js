@@ -308,11 +308,11 @@
   };
 
   /* --------------------------------------------------------- payment ui --- */
-  /* Two ways to pay: the InstaPay link, or the Vodafone Cash wallet. Both only
-     record what the customer says they sent; the admin confirms the transfer
-     before the order counts as paid. There is no card screen. */
+  /* One way to pay: an InstaPay transfer to the account shown on the screen.
+     It only records what the customer says they sent; the admin confirms the
+     transfer before the order counts as paid. There is no card screen. */
   async function openPayment(orderId, kind, amount, code) {
-    let info = { instapay_link: '', instapay_handle: '', vodafone_number: '' };
+    let info = { instapay_link: '', instapay_handle: '', demo: false };
     try { info = await S.paymentInfo(); } catch (e) { /* sheet still opens, wallet fields fall back */ }
 
     const title = kind === 'inspection' ? 'دفع رسوم الكشف' : 'دفع تكلفة الإصلاح';
@@ -325,9 +325,8 @@
           <span class="muted">المطلوب دفعه${code ? ' · طلب ' + esc(code) : ''}</span>
           <span class="price" id="pay-amount">${amount != null ? money(amount) : '—'}</span>
         </div>
-        <div class="pay-methods">
-          <button class="pay-method pay-method--active" data-method="instapay">${ICONS.wallet}<b>إنستاباي</b><small>تحويل فوري</small></button>
-          <button class="pay-method" data-method="vodafone">${ICONS.wallet}<b>فودافون كاش</b><small>محفظة موبايل</small></button>
+        <div class="pay-methods pay-methods--one">
+          <div class="pay-method pay-method--active">${ICONS.wallet}<b>إنستاباي</b><small>تحويل فوري من تطبيق بنكك</small></div>
         </div>
         <div id="pay-body"></div>
         <p class="field-error" id="pay-err" hidden style="margin-top:10px"></p>
@@ -348,7 +347,9 @@
         <div class="kv" style="border:0;padding:0"><span class="muted">المبلغ بالظبط</span><b>${money(amount)}</b></div>
       </div>
       ${link ? `<a class="btn btn--primary btn--block" href="${esc(link)}" target="_blank" rel="noopener">افتح لينك الدفع</a>` : ''}
-      <p class="hint" style="margin:10px 0 12px">حوّل المبلغ بالظبط${code ? ' واكتب رقم الطلب ' + esc(code) + ' في الملاحظات' : ''}. بعد التحويل ارجع هنا واضغط «حوّلت المبلغ» — الإدارة بتراجع التحويل قبل ما الطلب يتقدّم.</p>
+      <p style="margin:10px 0 4px;font-weight:700">حوّل على الرقم ده</p>
+      <p class="hint" style="margin:0 0 12px">افتح تطبيق إنستاباي وحوّل <b>${money(amount)}</b> بالظبط على الحساب اللي فوق${code ? '، واكتب رقم الطلب ' + esc(code) + ' في خانة الملاحظات' : ''}. بعد التحويل ارجع هنا واضغط «حوّلت المبلغ» — الإدارة بتراجع التحويل قبل ما الطلب يتقدّم.</p>
+      ${info.demo ? '<p class="hint" style="margin:0 0 12px;color:#8a5a00">ده دفع تجريبي: مفيش تحويل حقيقي بيتم ولا بيتأكد، والخطوات دي بس لشكل التجربة.</p>' : ''}
       <div class="field"><label class="label" for="pay-note">ملاحظة (اختياري)</label>
         <input class="input" id="pay-note" maxlength="120" placeholder="مثال: آخر 4 أرقام من رقمك أو وقت التحويل"></div>`;
 
@@ -357,17 +358,10 @@
       back.querySelectorAll('.pay-method').forEach(b => {
         b.classList.toggle('pay-method--active', b.dataset.method === method);
       });
-      if (method === 'instapay') {
-        body.innerHTML = walletPanel('حوّل على حساب إنستاباي', info.instapay_handle, info.instapay_link);
-        foot.innerHTML = `<button class="btn btn--ghost" data-close>إلغاء</button>
-          <button class="btn btn--primary" id="pay-sent">حوّلت المبلغ</button>`;
-        back.querySelector('#pay-sent').addEventListener('click', () => sendWallet());
-      } else if (method === 'vodafone') {
-        body.innerHTML = walletPanel('حوّل على محفظة فودافون كاش', info.vodafone_number, null);
-        foot.innerHTML = `<button class="btn btn--ghost" data-close>إلغاء</button>
-          <button class="btn btn--primary" id="pay-sent">حوّلت المبلغ</button>`;
-        back.querySelector('#pay-sent').addEventListener('click', () => sendWallet());
-      }
+      body.innerHTML = walletPanel('حساب إنستاباي', info.instapay_handle, info.instapay_link);
+      foot.innerHTML = `<button class="btn btn--ghost" data-close>إلغاء</button>
+        <button class="btn btn--primary" id="pay-sent">حوّلت المبلغ</button>`;
+      back.querySelector('#pay-sent').addEventListener('click', () => sendWallet());
       const closeBtn = foot.querySelector('[data-close]');
       if (closeBtn) closeBtn.addEventListener('click', () => closeModal());
     }
@@ -394,9 +388,7 @@
       }
     }
 
-    back.querySelectorAll('.pay-method').forEach(b => {
-      b.addEventListener('click', () => { method = b.dataset.method; paint(); });
-    });
+    /* InstaPay is the only method, so there is nothing to switch between. */
 
     back.addEventListener('click', (e) => {
       const c = e.target.closest('[data-copy]');

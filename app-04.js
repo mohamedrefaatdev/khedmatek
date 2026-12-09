@@ -180,8 +180,7 @@
     return `<span class="chip ${m[1]}">${m[0]}</span>`;
   }
   function payMethod(m) {
-    return m === 'instapay' ? 'إنستاباي' : m === 'vodafone' ? 'فودافون كاش'
-         : m === 'card' ? 'بطاقة (تجريبي)' : (m || '—');
+    return m === 'instapay' ? 'إنستاباي' : m === 'card' ? 'بطاقة (تجريبي)' : (m || '—');
   }
   function payKind(k) {
     return k === 'inspection' ? 'كشف' : k === 'repair' ? 'إصلاح' : 'استرداد';

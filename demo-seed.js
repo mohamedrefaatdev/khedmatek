@@ -60,13 +60,13 @@ window.KX_SEED = function (SEED_VERSION, uid, dayISO, nowISO) {
     var pays = [
       { id: 'p-1', order_id: 'o-1', kind: 'inspection', amount: 200, method: 'instapay', status: 'paid',
         reference: 'IP-8841203', payer_note: null, rejection_reason: null, created_at: dayISO(-1) + 'T10:15:00', sent_at: dayISO(-1) + 'T10:16:00' },
-      { id: 'p-2', order_id: 'o-2', kind: 'inspection', amount: 150, method: 'vodafone', status: 'paid',
+      { id: 'p-2', order_id: 'o-2', kind: 'inspection', amount: 150, method: 'instapay', status: 'paid',
         reference: 'VF-5512094', payer_note: null, rejection_reason: null, created_at: dayISO(-1) + 'T19:44:00', sent_at: dayISO(-1) + 'T19:45:00' },
       { id: 'p-3', order_id: 'o-3', kind: 'inspection', amount: 180, method: 'instapay', status: 'paid',
         reference: 'IP-7712009', payer_note: null, rejection_reason: null, created_at: dayISO(-5) + 'T08:10:00', sent_at: dayISO(-5) + 'T08:11:00' },
       { id: 'p-4', order_id: 'o-3', kind: 'repair', amount: 320, method: 'instapay', status: 'paid',
         reference: 'IP-7712440', payer_note: null, rejection_reason: null, created_at: dayISO(-3) + 'T11:05:00', sent_at: dayISO(-3) + 'T11:06:00' },
-      { id: 'p-5', order_id: 'o-4', kind: 'inspection', amount: 120, method: 'vodafone', status: 'awaiting_verification',
+      { id: 'p-5', order_id: 'o-4', kind: 'inspection', amount: 120, method: 'instapay', status: 'awaiting_verification',
         reference: 'VF-9910221', payer_note: 'حوّلت من رقم 01000000001 الساعة 9:30', rejection_reason: null,
         created_at: dayISO(0) + 'T09:25:00', sent_at: dayISO(0) + 'T09:31:00' }
     ];
