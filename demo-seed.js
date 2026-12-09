@@ -97,6 +97,10 @@ window.KX_SEED = function (SEED_VERSION, uid, dayISO, nowISO) {
       ev('o-5', 'accepted', dayISO(-1) + 'T08:30:00', 'u-tech2', 'فني ديمو ٢')
     ];
 
-    return { version: SEED_VERSION, seeded_at: t, users: [cust, cust2, tech, tech2, admin], serviceTypes: types,
+    /* is_seed marks the rows the reset cutoff must always keep visible. */
+    function mark(list) { list.forEach(function (x) { x.is_seed = true; }); return list; }
+    mark(orders); mark(pays); mark(events);
+    return { version: SEED_VERSION, seeded_at: t, reset_at: null,
+             users: mark([cust, cust2, tech, tech2, admin]), serviceTypes: types,
              orders: orders, payments: pays, events: events, sessions: {} };
   };
