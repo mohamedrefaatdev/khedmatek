@@ -1,3 +1,4 @@
+
 /* js/views-admin.js */
 /* Admin: overview, all orders, technicians, services, payments. */
 (function () {
@@ -69,7 +70,7 @@
       ${(window.KX_CONFIG && !window.KX_CONFIG.SUPABASE_URL && window.KXDemo) ? `<div class="card" style="margin-top:14px;border-color:#E4D3A6">
         <div class="card-head"><h3>بيانات الديمو</h3><span class="spacer"></span><span class="chip chip--warn">ديمو</span></div>
         <div class="card-body">
-          <p class="muted" style="margin-bottom:12px">كل الطلبات والحسابات والمدفوعات هنا محفوظة على المتصفح ده بس، ومفيش أي بيانات حقيقية. الزرار ده بيمسح كل اللي اتضاف ويرجّع الموقع لحالة البداية.</p>
+          <p class="muted" style="margin-bottom:12px">كل الطلبات والحسابات والمدفوعات هنا محفوظة على المتصفح ده بس، ومفيش أي بيانات حقيقية. الزرار ده بيخفّي كل اللي أي حد عمله ويرجّع الموقع لبيانات الديمو.</p>
           <button class="btn btn--danger btn--block" data-act="demoReset">إعادة ضبط بيانات الديمو</button>
         </div></div>` : ''}
     </div>`;
