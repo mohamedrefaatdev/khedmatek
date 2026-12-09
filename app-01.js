@@ -22,7 +22,9 @@ window.KX_EMAIL = {
   TEMPLATE_ID: 'template_ma170hf',   // EmailJS → Email Templates → your template → Template ID
   PUBLIC_KEY:  'x1SIixrXLey6NaQaI',   // EmailJS → Account → General → Public Key
   VAR_EMAIL:    'email',     // the template's "To Email" variable
-  VAR_PASSCODE: 'passcode'   // the variable that carries the 6-digit code
+  VAR_PASSCODE: 'passcode',  // the variable that carries the 6-digit code
+  VAR_SITE:     'site',      // the site name that appears in the email
+  SITE_NAME:    'خدمتك'      // what this site signs its emails with
 };
 
 /* ---- كود التسجيل: يتولد ويتبعت من السيرفر -------------------------------
@@ -35,5 +37,5 @@ window.KX_OTP = {
      for the code and sends the email from the page (EmailJS). The code is then
      shown on screen as a fallback. Set this to true only after you deploy
      kx-otp, so the code never reaches the browser. */
-  REQUIRE_SERVER: false
+  REQUIRE_SERVER: true
 };
