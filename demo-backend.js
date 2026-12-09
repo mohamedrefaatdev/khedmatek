@@ -21,7 +21,7 @@
      block; this build hands it the same helpers it used to close over. */
   function seed() { return window.KX_SEED(SEED_VERSION, uid, dayISO, nowISO); }
 
-  var SEED_VERSION = 3;   /* bump = every browser drops its old demo data on next load */
+  var SEED_VERSION = 4;   /* bump = every browser drops its old demo data on next load */
   var db = null;
   function load() {
     if (db) return db;
