@@ -49,7 +49,8 @@
       </button>`;
     return `<div class="card" style="margin-top:12px"><div class="card-body">
       <h3 style="margin-bottom:4px">جرّب البرنامج من غير تسجيل</h3>
-      <p class="muted" style="margin-bottom:12px">اضغط على أي حساب وادخل على طول، وشوف البرنامج من ناحية كل واحد فيهم.</p>
+      <p class="muted" style="margin-bottom:12px">دوسة واحدة وتدخل على طول كعميل، وممكن كمان تشوف البرنامج من ناحية الفني أو المدير.</p>
+      <button class="btn btn--primary btn--block" data-act="demoLogin" data-role="customer" style="margin-bottom:10px">جرّب الديمو دلوقتي</button>
       <div class="demo-list">
         ${item('customer', 'عميل ديمو', 'يطلب صيانة ويتابع الطلب ويدفع')}
         ${item('technician', 'فني ديمو', 'يستلم الطلبات ويحدّث حالتها')}
