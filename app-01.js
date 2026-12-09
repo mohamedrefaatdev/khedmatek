@@ -2,14 +2,15 @@
 /* js/config.js */
 /* خدمتك — connection settings. Replace these two values with your own
    Supabase project URL and publishable (anon) key if you move the project. */
-/* DEMO BUILD: the two values below are intentionally empty, so the app runs on
-   the built-in demo backend (js/demo-backend.js) with sample data kept in the
-   visitor's browser. To connect a real project, paste the project URL and the
-   publishable (anon) key here — never the service_role key — then run the SQL
-   migrations and deploy the kx-otp function. That is the whole switch. */
+/* The real project: sign-ups, orders and payments live here. The key below is
+   the publishable (anon) key, which is meant to be public; the secret/service
+   key must never appear in this file. The sample one-tap accounts do NOT use
+   this project: they stay in the browser (js/demo-backend.js) so the site can
+   be tried without touching real data. Leave both values empty to run the
+   whole site on the browser demo alone. */
 window.KX_CONFIG = {
-  SUPABASE_URL: '',
-  SUPABASE_KEY: ''
+  SUPABASE_URL: 'https://cpasqrrvjropaacymjip.supabase.co',
+  SUPABASE_KEY: 'sb_publishable_REUf_ho_tTvDEtYdukOPjg_V_OLuMf8'
 };
 
 /* ---- EmailJS: the three values that switch signup email verification on ---
@@ -30,6 +31,9 @@ window.KX_EMAIL = {
    (الكود يظهر على الشاشة) بدل ما يقف. خليها true بعد ما تنشر الدالة. */
 window.KX_OTP = {
   FUNCTION_PATH: '/functions/v1/kx-otp',
-  REQUIRE_SERVER: true
+  /* false = if the kx-otp function is not deployed, the site asks the database
+     for the code and sends the email from the page (EmailJS). The code is then
+     shown on screen as a fallback. Set this to true only after you deploy
+     kx-otp, so the code never reaches the browser. */
+  REQUIRE_SERVER: false
 };
-
