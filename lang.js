@@ -16,9 +16,14 @@
       .sort(function (a, b) { return b.length - a.length; })
       .map(function (k) {
         var esc = k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        /* Word boundaries only where the key itself starts or ends with an Arabic
+           letter, so phrases that begin after Arabic text or with punctuation
+           (\u060C, spaces) still match mid-sentence. */
+        var left = /^[\u0621-\u064A]/.test(k) ? '(?<![\u0621-\u064A0-9])' : '';
+        var right = /[\u0621-\u064A]$/.test(k) ? '(?![\u0621-\u064A])' : '';
         var re;
         try {
-          re = new RegExp('(?<![\\u0600-\\u06FF0-9])' + esc + '(?![\\u0600-\\u06FF])', 'g');
+          re = new RegExp(left + esc + right, 'g');
         } catch (e) { re = null; }
         return { k: k, v: DICT[k], re: re };
       });
