@@ -111,7 +111,7 @@
           <button type="button" data-act="lpGo" data-to="how">إزاي بتشتغل</button>
           <button type="button" data-act="lpGo" data-to="services">الخدمات</button>
         </nav>
-        <a class="lp-btn lp-btn--primary" href="#/login">دخول / سجّل</a>
+        <span class="mr-lang-slot" data-mr-lang-slot></span><a class="lp-btn lp-btn--primary" href="#/login">دخول / سجّل</a>
       </div></header>
 
       <section class="lp-hero"><div class="lp-wrap">

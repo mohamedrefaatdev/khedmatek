@@ -90,7 +90,7 @@
         <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M14.5 6a4.5 4.5 0 0 0 5.6 5.6L11 20.7a2.8 2.8 0 0 1-4-4l9.1-9.1A4.5 4.5 0 0 0 14.5 6z"/></svg></span>
         <span><span class="brand-name">خدمتك</span><div class="brand-sub">صيانة منزلية موثوقة</div></span>
       </a>
-      <span class="header-spacer"></span>
+      <span class="mr-lang-slot" data-mr-lang-slot></span><span class="header-spacer"></span>
       <div class="header-user">
         ${isDemo ? '<span class="chip chip--warn" title="حساب تجريبي - بيانات وهمية على المتصفح">ديمو</span>' : ''}
         <div class="role-chip"><b>${esc(u.name)}</b>${roleName}</div>

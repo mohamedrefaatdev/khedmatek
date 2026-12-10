@@ -9,7 +9,7 @@
   const V = window.KXViews = window.KXViews || {};
 
   V.login = function () {
-    return `<div class="auth-wrap">
+    return `<div class="auth-wrap"><span class="mr-lang-slot" data-mr-lang-slot></span>
       <a href="#/" style="display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#6C7A87;text-decoration:none;margin-bottom:10px;font-weight:600">${ICONS.back} الصفحة الرئيسية</a>
       <div class="auth-brand">
         <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M14.5 6a4.5 4.5 0 0 0 5.6 5.6L11 20.7a2.8 2.8 0 0 1-4-4l9.1-9.1A4.5 4.5 0 0 0 14.5 6z"/></svg></span>
@@ -86,7 +86,7 @@
 
   V.register = function () {
     if (pending) {
-      return `<div class="auth-wrap">
+      return `<div class="auth-wrap"><span class="mr-lang-slot" data-mr-lang-slot></span>
         <div class="auth-brand">
           <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M14.5 6a4.5 4.5 0 0 0 5.6 5.6L11 20.7a2.8 2.8 0 0 1-4-4l9.1-9.1A4.5 4.5 0 0 0 14.5 6z"/></svg></span>
           <div><div class="auth-title">تأكيد الإيميل</div><div class="auth-sub">خطوة واحدة ويبقى حسابك جاهز</div></div>
@@ -114,7 +114,7 @@
       </div>`;
     }
 
-    return `<div class="auth-wrap">
+    return `<div class="auth-wrap"><span class="mr-lang-slot" data-mr-lang-slot></span>
       <div class="auth-brand">
         <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M14.5 6a4.5 4.5 0 0 0 5.6 5.6L11 20.7a2.8 2.8 0 0 1-4-4l9.1-9.1A4.5 4.5 0 0 0 14.5 6z"/></svg></span>
         <div><div class="auth-title">حساب جديد</div><div class="auth-sub">اطلب صيانة وتابعها من موبايلك</div></div>
