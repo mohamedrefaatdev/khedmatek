@@ -17,7 +17,9 @@
     "الإجمالي": "Total",
     "لم تُدفع": "Not paid",
     "بانتظار الموافقة": "Awaiting approval",
-    "راجعها قبل ما يبدأ.": "Review it before work starts."
+    "راجعها قبل ما يبدأ.": "Review it before work starts.",
+    "قدّر": "set",
+    "بـ": "at"
   };
   function loadDict() {
     DICT = window.MR_DICT || {};
