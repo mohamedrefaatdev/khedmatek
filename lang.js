@@ -66,6 +66,9 @@
       .replace(/\u0645\u0646 (\d+) \u062F\u0642\u064A\u0642\u0629/g, '$1 minutes ago')
       .replace(/(?:الفني|Technician)[\s\u00A0]*قد[ّ]?ر[\s\u00A0]*(?:تكلفة الإصلاح|Repair cost)[\s\u00A0]*ب[ـ\s\u00A0]*([\d,]+)[\s\u00A0]*ج\.م\.?[\s\u00A0]*راجعها[\s\u00A0]*قبل[\s\u00A0]*ما[\s\u00A0]*يبدأ\.?/g, 'The technician set the repair cost at $1 EGP. Review it before work starts.')
       .replace(/([\d,]+)\s*\u062C\.\u0645/g, '$1 EGP');
+    /* The cost note can arrive as a fragment when the amount sits in its own
+       element, so translate the opening phrase on its own as well. */
+    out = out.replace(/(?:الفني|Technician)[\s\u00A0]*قد[ّ]?ر[\s\u00A0]*(?:تكلفة الإصلاح|Repair cost)[\s\u00A0]*ب[ـ\s\u00A0]*/g, 'The technician set the repair cost at ');
     /* Status chips and buttons built from a status value can reach the walker
        already half-translated; settle the phrase here. */
     out = out
