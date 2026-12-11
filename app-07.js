@@ -42,14 +42,15 @@
      is the demo build: three ready accounts, one tap each, no sign-up. */
   function demoPanel() {
     if (!window.KXDemo) return '';
-    const row = (role, label, phone) => `<div class="demo-item" style="cursor:default">
+    const row = (role, label, phone) => `<button type="button" class="demo-item" data-act="demoLogin" data-role="${role}" style="font-family:inherit;color:inherit">
         <span class="avatar ${role === 'admin' ? 'avatar--admin' : role === 'technician' ? 'avatar--tech' : ''}">${esc(label.charAt(0))}</span>
         <span style="flex:1;text-align:right"><b>${esc(label)}</b><br>
           <small dir="ltr" style="display:inline-block;margin-top:2px">${esc(phone)} &nbsp;·&nbsp; demo</small></span>
-      </div>`;
+        <span aria-hidden="true" style="color:#6C7A87;font-weight:700">←</span>
+      </button>`;
     return `<div class="card" style="margin-top:12px"><div class="card-body">
       <h3 style="margin-bottom:4px">لو عايز تجرّب، جرّب:</h3>
-      <p class="muted" style="margin-bottom:12px">اكتب رقم الموبايل والباسورد بتاع أي حساب من دول في الفورم اللي فوق، وهتدخل على حساب تجريبي جاهز.</p>
+      <p class="muted" style="margin-bottom:12px">اضغط على أي حساب من دول وهتدخل عليه على طول — أو اكتب رقم الموبايل والباسورد بتاعه في الفورم اللي فوق.</p>
       <div class="demo-list">
         ${row('customer', 'عميل', '01000000000')}
         ${row('technician', 'فني', '01000000002')}
