@@ -10,8 +10,18 @@
   var KEY = 'mr-lang';
   var DICT = {};
   var keys = [];
+  /* Composite labels the app builds at render time (amounts, durations, status
+     chips). They carry numbers, so they live here rather than in the static
+     dictionary. */
+  var EXTRA = {
+    "الإجمالي": "Total",
+    "لم تُدفع": "Not paid",
+    "بانتظار الموافقة": "Awaiting approval",
+    "راجعها قبل ما يبدأ.": "Review it before work starts."
+  };
   function loadDict() {
     DICT = window.MR_DICT || {};
+    for (var x in EXTRA) { if (!Object.prototype.hasOwnProperty.call(DICT, x)) DICT[x] = EXTRA[x]; }
     keys = Object.keys(DICT).filter(function (k) { return k.length > 1; })
       .sort(function (a, b) { return b.length - a.length; })
       .map(function (k) {
@@ -47,6 +57,20 @@
     if (flat !== core && Object.prototype.hasOwnProperty.call(DICT, flat)) return lead + DICT[flat] + trail;
     if (!hasArabic(core)) return s;
     var out = core;
+    /* Composite strings built at render time: durations, amounts and the
+       technician's cost note. These carry numbers, so a plain dictionary entry
+       cannot match them; translate the shape before the word-level pass. */
+    out = out
+      .replace(/\u0645\u0646 (\d+) \u0633\u0627\u0639\u0629/g, '$1 hours ago')
+      .replace(/\u0645\u0646 (\d+) \u064A\u0648\u0645/g, '$1 days ago')
+      .replace(/\u0645\u0646 (\d+) \u062F\u0642\u064A\u0642\u0629/g, '$1 minutes ago')
+      .replace(/\u0627\u0644\u0641\u0646\u064A \u0642\u062F\u0651\u0631 \u062A\u0643\u0644\u0641\u0629 \u0627\u0644\u0625\u0635\u0644\u0627\u062D \u0628\u0640? ?([\d,]+) \u062C\.\u0645\.?\s*\u0631\u0627\u062C\u0639\u0647\u0627 \u0642\u0628\u0644 \u0645\u0627 \u064A\u0628\u062F\u0623\.?/g, 'The technician set the repair cost at $1 EGP. Review it before work starts.')
+      .replace(/([\d,]+)\s*\u062C\.\u0645/g, '$1 EGP');
+    /* Status chips and buttons built from a status value can reach the walker
+       already half-translated; settle the phrase here. */
+    out = out
+      .replace(/^(?:\u0627\u0644)?\u0645\u0648\u0627\u0641\u0642\u0629 \u0639\u0644\u0649 \u0627\u0644\u062A\u0643\u0644\u0641\u0629$/g, 'Approve the cost')
+      .replace(/\u0639\u0644\u0649 \u0627\u0644\u062A\u0643\u0644\u0641\u0629/g, 'the cost');
     for (var i = 0; i < keys.length; i++) {
       var e = keys[i];
       if (out.indexOf(e.k) !== -1 && e.re) out = out.replace(e.re, e.v);
