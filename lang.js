@@ -64,7 +64,7 @@
       .replace(/\u0645\u0646 (\d+) \u0633\u0627\u0639\u0629/g, '$1 hours ago')
       .replace(/\u0645\u0646 (\d+) \u064A\u0648\u0645/g, '$1 days ago')
       .replace(/\u0645\u0646 (\d+) \u062F\u0642\u064A\u0642\u0629/g, '$1 minutes ago')
-      .replace(/\u0627\u0644\u0641\u0646\u064A \u0642\u062F\u0651\u0631 \u062A\u0643\u0644\u0641\u0629 \u0627\u0644\u0625\u0635\u0644\u0627\u062D \u0628\u0640? ?([\d,]+) \u062C\.\u0645\.?\s*\u0631\u0627\u062C\u0639\u0647\u0627 \u0642\u0628\u0644 \u0645\u0627 \u064A\u0628\u062F\u0623\.?/g, 'The technician set the repair cost at $1 EGP. Review it before work starts.')
+      .replace(/(?:الفني|Technician)[\s\u00A0]*قد[ّ]?ر[\s\u00A0]*(?:تكلفة الإصلاح|Repair cost)[\s\u00A0]*ب[ـ\s\u00A0]*([\d,]+)[\s\u00A0]*ج\.م\.?[\s\u00A0]*راجعها[\s\u00A0]*قبل[\s\u00A0]*ما[\s\u00A0]*يبدأ\.?/g, 'The technician set the repair cost at $1 EGP. Review it before work starts.')
       .replace(/([\d,]+)\s*\u062C\.\u0645/g, '$1 EGP');
     /* Status chips and buttons built from a status value can reach the walker
        already half-translated; settle the phrase here. */
